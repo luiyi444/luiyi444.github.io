@@ -106,33 +106,6 @@ a { color: var(--accent); text-decoration: none; transition: all var(--ease); }
   min-height: 100vh;
 }
 
-.avatar {
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  flex-shrink: 0;
-  margin-bottom: 1.2rem;
-}
-
-.avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.avatar__initials {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.25rem;
-  color: var(--accent);
-  letter-spacing: -0.02em;
-}
-
 .sidebar__name {
   font-size: clamp(1.9rem, 3.2vw, 2.6rem);
   font-weight: 700;
@@ -542,130 +515,46 @@ a { color: var(--accent); text-decoration: none; transition: all var(--ease); }
 
 .cert-card__link:hover { color: var(--accent-dark); }
 
-/* ---- Habilidades (acordeón) ---- */
-.accordion { display: grid; gap: 0.7rem; }
-
-.acc-item {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  transition: border-color var(--ease);
-}
-
-.acc-item.is-open,
-.acc-item:hover { border-color: var(--border-strong); }
-
-.acc-item.is-open { border-color: rgba(91, 141, 255, 0.45); }
-
-.acc-trigger {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  padding: 1rem 1.3rem;
-  background: none;
-  border: 0;
-  cursor: pointer;
-  font-family: var(--font-display);
-  font-size: 0.98rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--text);
-  text-align: left;
-}
-
-.acc-trigger:hover { color: var(--accent); }
-
-.acc-trigger__count {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 400;
+/* ---- Herramientas y software (cosas que sé hacer) ---- */
+.tools__lead {
+  margin-bottom: 1.1rem;
   color: var(--text-2);
-}
-
-.acc-trigger__chevron {
-  margin-left: auto;
-  color: var(--text-2);
-  transition: transform var(--ease);
-}
-
-.acc-item.is-open .acc-trigger__chevron { transform: rotate(90deg); color: var(--accent); }
-
-.acc-panel {
-  display: none;
-  padding: 0.2rem 1.3rem 1.2rem;
-}
-
-.acc-item.is-open .acc-panel { display: block; }
-
-.acc-panel__intro {
-  font-size: 0.85rem;
-  color: var(--text-2);
-  margin-bottom: 0.8rem;
-  line-height: 1.6;
+  font-size: 0.92rem;
   text-wrap: pretty;
 }
 
-.acc-panel__items {
+.tools-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.45rem 1.4rem;
-  padding: 0;
-  margin: 0;
-  list-style: none;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 0.7rem;
 }
 
-.acc-panel__items li {
-  position: relative;
-  padding-left: 1rem;
-  font-size: 0.87rem;
-  color: var(--text-2);
-  line-height: 1.5;
-}
-
-.acc-panel__items li::before {
-  content: "";
-  position: absolute;
-  left: 0; top: 0.62em;
-  width: 5px; height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-@media (max-width: 640px) {
-  .acc-panel__items { grid-template-columns: 1fr; }
-}
-
-/* Herramientas con nivel confirmado */
-.tools { margin-top: 1.6rem; }
-
-.tools__title {
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-2);
-  margin-bottom: 0.8rem;
-}
-
-.tools__row {
+.tool-chip {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  padding: 0.55rem 0.2rem;
-  border-bottom: 1px solid var(--border);
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.9rem;
   font-size: 0.88rem;
+  font-weight: 500;
+  transition: all var(--ease);
 }
 
-.tools__row:last-child { border-bottom: 0; }
+.tool-chip:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-blue);
+  transform: translateY(-2px);
+}
 
-.tools__level {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+.tool-chip__index {
+  font-size: 0.68rem;
   color: var(--accent);
-  white-space: nowrap;
+}
+
+.tool-chip__name {
+  line-height: 1.35;
 }
 
 /* ---- Footer ---- */

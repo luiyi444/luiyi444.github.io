@@ -49,21 +49,20 @@ El sitio usa rutas relativas, así que funciona igual en la raíz de un reposito
 
 ## Pendientes por completar (espacios ya preparados)
 
-- [ ] **Fotografía personal**: guarda tu foto en `assets/` (idealmente cuadrada, <300 KB) y escribe la ruta en `js/data.js → identity.photo` (ej. `"assets/foto-luiyi.jpg"`). Mientras esté vacío se muestran las iniciales.
 - [ ] **Fotos/renders de proyectos**: agregar rutas en `projects[i].media` de `js/data.js` (solo los proyectos que quieras con imagen).
 - [ ] **Links de proyectos**: opcionalmente, `projects[i].link` con repos o informes (activa la flecha ↗ como enlace).
 
 ## Decisiones de diseño (Swiss Tech / Editorial Asimétrico)
 
-- **Header superior sticky** con el título "Web de Presentación" y navegación `01–04` (Proyectos, Artículos, Certificaciones, Habilidades) con subrayado animado y scroll-spy.
-- **Layout split-screen** (≥1024px): columna izquierda sticky con avatar (foto o iniciales), nombre, rol y frase personal; columna derecha con el contenido.
+- **Header superior sticky** con el título "Web de Presentación" y navegación `01–04` (Proyectos, Artículos, Certificaciones, Herramientas) con subrayado animado y scroll-spy.
+- **Layout split-screen** (≥1024px): columna izquierda sticky con nombre, rol y frase personal; columna derecha con el contenido.
 - **Paleta dark**: fondo `#0A0A0B` con cuadrícula de puntos sutil, tarjetas `#131316`, texto `#FAFAFA`, azul eléctrico `#0052FF` (marca) y `#5B8DFF` (enlaces sobre oscuro).
 - **Tipografía sans-serif**: Space Grotesk (títulos, `-0.03em`), Inter (cuerpo, `1.65`), IBM Plex Mono (índices, tags, fechas).
 - **Bento de métricas** con datos reales: semestre actual, 6 semestres en el top 15 de promedios, conteo de proyectos y artículos (calculado desde `data.js`).
 - **Proyectos**: carrusel con scroll horizontal (`scroll-snap`); cada tarjeta abre con un espacio de imagen (foto/render real desde `media`, o marcador con cuadrícula) más título, estado real y descripción.
 - **Artículos**: índice editorial con efecto spotlight (los demás elementos bajan a opacity 0.55 al pasar sobre uno).
 - **Certificaciones**: grid de 2 columnas con enlace "Credencial ↗".
-- **Habilidades**: acordeón por categoría, simplificado a las habilidades principales, más herramientas con niveles confirmados (sin porcentajes inventados).
+- **Herramientas y software**: cuadrícula de chips con lo que sé usar y hacer (sin niveles de dominio).
 - **Microinteracciones**: scroll-spy en la navegación, `scroll-behavior: smooth`, entrada fade-up escalonada, `::selection` azul, todo desactivado con `prefers-reduced-motion`.
 
 ## Nota sobre la publicación

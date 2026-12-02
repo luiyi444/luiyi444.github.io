@@ -11,15 +11,10 @@ window.SITE_DATA = {
   identity: {
     name: "Luiyi David Brito Palmezano",
     shortName: "Luiyi",
-    initials: "LB",
     title: "Estudiante de Ingeniería Mecatrónica",
     location: "Valledupar, Cesar, Colombia",
     tagline:
       "Estudiante de sexto semestre de Ingeniería Mecatrónica en la Universidad Nacional de Colombia – Sede de La Paz.",
-    icon: "sombrero",
-    /* Ruta a tu fotografía personal, p. ej. "assets/foto-luiyi.jpg".
-       Déjalo vacío ("") para mostrar las iniciales como marcador. */
-    photo: "",
   },
 
   /* ---------- Enlaces (configurable) ----------
@@ -75,72 +70,21 @@ window.SITE_DATA = {
     },
   },
 
-  /* ---------- Habilidades (solo las principales) ----------
-     Lista curada para una lectura rápida; la lista completa queda
-     en el historial de git por si se quiere recuperar algún ítem. */
-  skills: [
-    {
-      name: "Programación y computación científica",
-      items: [
-        "Python",
-        "MATLAB",
-        "Simulink",
-        "Métodos numéricos",
-        "Análisis y procesamiento de datos",
-        "MediaPipe",
-        "OpenCV",
-      ],
-    },
-    {
-      name: "Métodos numéricos",
-      items: [
-        "MCL y MCNL",
-        "Método de Runge-Kutta de cuarto orden (RK4)",
-        "Solución numérica de ecuaciones diferenciales ordinarias",
-        "Estimación de parámetros",
-        "Validación frente a datos experimentales",
-      ],
-    },
-    {
-      name: "Electrónica y automatización",
-      items: [
-        "Arduino",
-        "Diseño y simulación de circuitos con Proteus",
-        "Diseño y manufactura de PCBs",
-        "Electrónica analógica y digital",
-        "Fundamentos de instrumentación",
-        "Sistemas de control",
-      ],
-    },
-    {
-      name: "Diseño mecánico y CAD",
-      items: [
-        "Autodesk Inventor",
-        "Onshape",
-        "Diseño de mecanismos",
-        "Modelado tridimensional",
-      ],
-    },
-    {
-      name: "Fabricación digital",
-      intro:
-        "Conocimientos de diseño, preparación y fabricación: puedo diseñar piezas y prepararlas para su fabricación mediante estas tres tecnologías.",
-      items: [
-        "Impresión 3D por deposición de filamento (FDM)",
-        "Impresión 3D en resina",
-        "Corte láser",
-      ],
-    },
-  ],
-
-  /* Tabla de herramientas con nivel/experiencia confirmada. */
+  /* ---------- Herramientas y software ----------
+     Cosas que sé usar y hacer, sin niveles de dominio. */
+  toolsIntro: "Cosas que sé hacer.",
   tools: [
-    { tool: "MATLAB / Simulink", level: "Intermedio" },
-    { tool: "Proteus", level: "Intermedio" },
-    { tool: "Autodesk Inventor", level: "Intermedio" },
-    { tool: "Arduino", level: "Intermedio" },
-    { tool: "LaTeX", level: "Avanzado" },
-    { tool: "Python", level: "Certificación freeCodeCamp" },
+    "MATLAB / Simulink",
+    "Python",
+    "OpenCV",
+    "EasyEDA",
+    "Proteus",
+    "Arduino",
+    "Autodesk Inventor",
+    "LaTeX",
+    "Impresión 3D",
+    "Corte láser",
+    "Impresión en resina",
   ],
 
   /* ---------- Proyectos ----------
