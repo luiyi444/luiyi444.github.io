@@ -53,8 +53,8 @@ El sitio usa rutas relativas, así que funciona igual en la raíz de un reposito
 
 ## Decisiones de diseño (Swiss Tech / Editorial Asimétrico)
 
-- **Header superior sticky** con marca "LB" y navegación `01–04` (Proyectos, Artículos, Certificaciones, Habilidades) con subrayado animado y scroll-spy.
-- **Layout split-screen** (≥1024px): columna izquierda sticky con avatar (foto o iniciales), nombre, píldora de estado pulsante, frase personal y redes; columna derecha con el contenido.
+- **Header superior sticky** con el título "Web de Presentación" y navegación `01–04` (Proyectos, Artículos, Certificaciones, Habilidades) con subrayado animado y scroll-spy.
+- **Layout split-screen** (≥1024px): columna izquierda sticky con avatar (foto o iniciales), nombre, rol y frase personal; columna derecha con el contenido.
 - **Paleta dark**: fondo `#0A0A0B` con cuadrícula de puntos sutil, tarjetas `#131316`, texto `#FAFAFA`, azul eléctrico `#0052FF` (marca) y `#5B8DFF` (enlaces sobre oscuro).
 - **Tipografía sans-serif**: Space Grotesk (títulos, `-0.03em`), Inter (cuerpo, `1.65`), IBM Plex Mono (índices, tags, fechas).
 - **Bento de métricas** con datos reales: semestre actual, 6 semestres en el top 15 de promedios, conteo de proyectos y artículos (calculado desde `data.js`).

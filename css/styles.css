@@ -145,33 +145,6 @@ a { color: var(--accent); text-decoration: none; transition: all var(--ease); }
   font-size: 0.95rem;
 }
 
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-top: 1.1rem;
-  padding: 0.4rem 0.85rem;
-  background: var(--tint);
-  border: 1px solid rgba(91, 141, 255, 0.35);
-  border-radius: 999px;
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  width: fit-content;
-}
-
-.status-pill__dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: pulse 2s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.8); }
-}
-
 .sidebar__quote {
   font-size: 1.02rem;
   font-weight: 500;
@@ -209,27 +182,12 @@ a { color: var(--accent); text-decoration: none; transition: all var(--ease); }
 .topbar__brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: -0.03em;
   font-size: 0.98rem;
   color: var(--text);
   white-space: nowrap;
-}
-
-.topbar__mark {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: var(--accent-strong);
-  color: #FFFFFF;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0;
 }
 
 .top-nav {
@@ -777,6 +735,5 @@ a { color: var(--accent); text-decoration: none; transition: all var(--ease); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .fade-up { opacity: 1; transform: none; animation: none; }
-  .status-pill__dot { animation: none; }
   * { transition: none !important; }
 }

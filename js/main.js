@@ -59,8 +59,6 @@
   /* =========================================================
      COLUMNA IZQUIERDA
      ========================================================= */
-  const SEMESTER = "Sexto semestre";
-
   function renderSidebar() {
     // Avatar: fotografía personal o iniciales como marcador
     const avatar = $("[data-fill='avatar']");
@@ -77,8 +75,6 @@
     $("[data-fill='name']").textContent = D.identity.name;
     $("[data-fill='role']").textContent =
       D.identity.title + " · Universidad Nacional de Colombia – Sede de La Paz";
-    $("[data-fill='pill-text']").textContent =
-      SEMESTER + " · Top 15 promedios (6 semestres)";
 
     $("[data-fill='quote']").textContent = "“" + D.hero.quote + "”";
 
