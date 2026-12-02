@@ -56,15 +56,14 @@ Copia este bloque dentro de `projects:` en `js/data.js`:
 
 ---
 
-## Listado actual (5)
+## Listado actual (4)
 
 | # | Proyecto | Estado | Imágenes | Enlace | En el sitio |
 |---|----------|--------|----------|--------|-------------|
 | 1 | Modelado y simulación de una cámara de vacío | En desarrollo | `assets/images/img_Proyecto-Modelado-Simulacion-Camara-Vacio.png` | — | Sí |
 | 2 | Automatización del flujo de entrada de argón para una cámara de vacío de Sputtering | En desarrollo | — | — | Sí |
-| 3 | Diseño de una bomba peristáltica | Diseño y simulación | — | — | Sí |
-| 4 | Diseño y fabricación de sistemas de engranajes planetarios mediante impresión 3D | Proyecto técnico | — | — | Sí |
-| 5 | Detección de manos con MediaPipe | Proyecto de programación | — | — | Sí |
+| 3 | Diseño de una bomba peristáltica con tren de engranajes planetarios fabricado mediante impresión 3D | Diseño, simulación y fabricación | — | — | Sí |
+| 4 | Piano virtual con detección de manos (MediaPipe) | Proyecto de programación | — | — | Sí |
 
 > Escribe en "Imágenes" la ruta real cuando subas el archivo
 > (ej. `assets/images/camara-vacio-1.png`); deja `—` si aún no la tienes.

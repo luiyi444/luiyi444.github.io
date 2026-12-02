@@ -182,41 +182,29 @@ window.SITE_DATA = {
       link: "",
     },
     {
-      name: "Diseño de una bomba peristáltica",
-      status: "Diseño y simulación",
-      area: "Diseño mecánico y mecatrónica",
+      name: "Diseño de una bomba peristáltica con tren de engranajes planetarios fabricado mediante impresión 3D",
+      status: "Diseño, simulación y fabricación",
+      area: "Diseño mecánico, mecatrónica y fabricación digital",
       description:
-        "Diseño mecánico de un sistema de bombeo peristáltico mediante el dimensionamiento de rotor y rodillos. Se estudia la geometría del mecanismo y la interacción entre los rodillos y la manguera para producir el desplazamiento del fluido.",
+        "Diseño mecánico de un sistema de bombeo peristáltico accionado por un tren de engranajes planetarios. Comprende el dimensionamiento de rotor y rodillos y la interacción con la manguera para el desplazamiento del fluido, así como el diseño y la fabricación de los engranajes planetarios mediante impresión 3D.",
       aspects: [
         "Diseño de mecanismos",
         "Dimensionamiento geométrico",
-        "Sistemas de transmisión",
+        "Engranajes planetarios",
+        "Sistemas de transmisión de movimiento",
+        "Diseño CAD",
+        "Fabricación aditiva",
         "Modelado y simulación",
       ],
       media: [],
       link: "",
     },
     {
-      name: "Diseño y fabricación de sistemas de engranajes planetarios mediante impresión 3D",
-      status: "Proyecto técnico",
-      area: "Diseño mecánico y fabricación digital",
-      description:
-        "Diseño y modelado de mecanismos de transmisión de movimiento mediante engranajes planetarios, con fabricación de componentes mediante impresión 3D.",
-      aspects: [
-        "Diseño CAD",
-        "Sistemas de transmisión de movimiento",
-        "Engranajes planetarios",
-        "Fabricación aditiva",
-      ],
-      media: [],
-      link: "",
-    },
-    {
-      name: "Detección de manos con MediaPipe",
+      name: "Piano virtual con detección de manos (MediaPipe)",
       status: "Proyecto de programación",
       area: "Python, visión por computador e inteligencia artificial",
       description:
-        "Desarrollo de proyectos de detección de manos utilizando MediaPipe. El proyecto explora el reconocimiento de manos y la identificación de puntos de referencia para interpretar información visual.",
+        "Desarrollo de un piano virtual utilizando la detección de manos de MediaPipe. El proyecto emplea el reconocimiento de las manos y el seguimiento de puntos de referencia para simular un piano virtual e interpretar información visual.",
       aspects: [
         "Python",
         "MediaPipe",
