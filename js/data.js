@@ -16,6 +16,7 @@ window.SITE_DATA = {
     location: "Valledupar, Cesar, Colombia",
     tagline:
       "Estudiante de sexto semestre de Ingeniería Mecatrónica en la Universidad Nacional de Colombia – Sede de La Paz.",
+    icon: "sombrero",
   },
 
   /* ---------- Enlaces (configurable) ----------
@@ -25,7 +26,7 @@ window.SITE_DATA = {
   links: {
     email: "lbritop@unal.edu.co",
     linkedin: "https://www.linkedin.com/in/luiyi-david-brito-palmezano-2311653b2/",
-    githubUrl: "", // <-- agrega aquí tu perfil, p. ej. "https://github.com/luiyibrito"
+    githubUrl: "https://github.com/luiyi444",
   },
 
   /* ---------- Hero / Inicio ---------- */
@@ -342,7 +343,7 @@ window.SITE_DATA = {
     title: "Luiyi Brito · Ingeniería Mecatrónica",
     description:
       "Portafolio de Luiyi David Brito Palmezano, estudiante de Ingeniería Mecatrónica de la Universidad Nacional de Colombia. Proyectos de modelamiento, simulación, diseño mecánico y fabricación digital.",
-    siteUrl: "",
+    siteUrl: "https://luiyi444.github.io/Portafolio/",
     ogImage: "assets/og-image.png", // reemplaza por una imagen 1200x630 propia
   },
 };

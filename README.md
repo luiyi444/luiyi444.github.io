@@ -1,16 +1,17 @@
 # Portafolio — Luiyi David Brito Palmezano
 
-Portafolio web personal y profesional: laboratorio de ingeniería + cuaderno de exploración.
+Portafolio web personal y profesional, estilo **Swiss Tech / Editorial Asimétrico**:
+layout de dos columnas con tarjeta de presentación sticky y navegación por secciones.
 Estático, sin dependencias ni backend, listo para **GitHub Pages**.
 
 ## Estructura
 
 ```
 Portafolio/
-├── index.html          # Estructura del sitio (una sola página)
-├── css/styles.css      # Diseño: grafito + azul eléctrico + acentos naranja
+├── index.html          # Layout split-screen (columna izquierda + contenido)
+├── css/styles.css      # Sistema Swiss Tech: #FAFAFA · #0052FF · Space Grotesk/Inter/IBM Plex Mono
 ├── js/data.js          # TODO el contenido editable (textos, proyectos, links)
-├── js/main.js          # Render de secciones, navegación, modal, animaciones
+├── js/main.js          # Render, scroll-spy, acordeón de habilidades
 ├── assets/             # favicon, imagen para compartir (og-image)
 └── AGENTS.md           # Especificación del proyecto
 ```
@@ -30,49 +31,37 @@ python -m http.server 8000
 
 ## Desplegar en GitHub Pages
 
-1. Crea un repositorio en GitHub (ej. `portafolio` o `<usuario>.github.io`).
+1. Crea un repositorio en GitHub (ej. `Portafolio` bajo el usuario `luiyi444`).
 2. Desde esta carpeta:
 
 ```bash
-git init
 git add .
-git commit -m "Portafolio inicial"
-git branch -M main
-git remote add origin https://github.com/<tu-usuario>/<tu-repo>.git
+git commit -m "Rediseño Swiss Tech"
 git push -u origin main
 ```
 
 3. En GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**.
-4. El sitio quedará en `https://<tu-usuario>.github.io/<tu-repo>/` (o `https://<tu-usuario>.github.io/` si el repo es `<usuario>.github.io`).
+4. El sitio quedará en `https://luiyi444.github.io/Portafolio/` (URL ya configurada en `js/data.js → seo.siteUrl` y en las metas Open Graph).
 
 El sitio usa rutas relativas, así que funciona igual en la raíz de un repositorio de usuario o en un subdirectorio de proyecto.
 
 ## Pendientes por completar (espacios ya preparados)
 
-- [ ] **Perfil de GitHub**: pegar la URL en `js/data.js → links.githubUrl` (aparece en hero y contacto).
-- [ ] **Fotografía personal**: reemplazar el círculo con iniciales del hero (ver nota abajo).
-- [ ] **Fotos/renders de proyectos**: agregar rutas en `projects[i].media` de `js/data.js`.
-- [ ] **`siteUrl`**: una vez publicado, poner la URL final en `js/data.js → seo.siteUrl` para completar los metadatos Open Graph.
+- [ ] **Fotografía personal**: no hay espacio de retrato en el diseño actual; se puede añadir a la columna izquierda cuando exista la foto.
+- [ ] **Fotos/renders de proyectos**: agregar rutas en `projects[i].media` de `js/data.js` (solo los proyectos que quieras con imagen).
+- [ ] **Links de proyectos**: opcionalmente, `projects[i].link` con repos o informes (activa la flecha ↗ como enlace).
 
-### Cómo poner la fotografía personal
+## Decisiones de diseño (Swiss Tech / Editorial Asimétrico)
 
-En `js/main.js`, dentro de `renderHero()`, reemplaza el bloque `avatar` por:
-
-```html
-<div class="hero__avatar"><img src="assets/foto-luiyi.jpg" alt="Fotografía de Luiyi Brito" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>
-```
-
-(guarda la foto en `assets/` optimizada, idealmente cuadrada y de menos de 300 KB).
-
-## Decisiones de diseño
-
-- **Fondo grafito, azul eléctrico como color principal, naranja/amarillo como acentos**, tipografía Space Grotesk + Inter.
-- **Sin porcentajes de habilidades**: las destrezas se agrupan por categorías; la tabla de herramientas solo muestra niveles confirmados.
-- **Fabricación digital destacada** como tarjeta especial de la sección de habilidades.
-- **Proyectos con estado real** ("En desarrollo", etc.) y espacio reservado para material visual propio: nada de fotos genéricas.
-- **Animaciones discretas** con `IntersectionObserver`, desactivadas si el sistema pide `prefers-reduced-motion`.
-- **Responsive** (escritorio/tablet/móvil), contraste alto, foco visible, texto alternativo y navegación accesible.
-- **SEO + Open Graph** configurados (título, descripción, imagen 1200×630).
+- **Layout split-screen** (≥1024px): columna izquierda sticky con nombre, píldora de estado pulsante, texto personal, navegación 01–04 con línea indicadora y redes; columna derecha con el contenido.
+- **Paleta**: fondo `#FAFAFA` con cuadrícula de puntos sutil, tarjetas blancas, texto `#09090B`, acento azul eléctrico `#0052FF`, tinte `#EEF4FF`.
+- **Tipografía sans-serif**: Space Grotesk (títulos, `-0.03em`), Inter (cuerpo, `1.65`), IBM Plex Mono (índices, tags, fechas).
+- **Bento de métricas** con datos reales: semestre actual, 6 semestres en el top 15 de promedios, conteo de proyectos y artículos (calculado desde `data.js`).
+- **Proyectos**: tarjetas apiladas con hover que eleva la tarjeta, borde azul y sombra suave; tags de aspectos técnicos en monospace; sin imágenes salvo las que se agreguen a `media`.
+- **Artículos**: índice editorial con efecto spotlight (los demás elementos bajan a opacity 0.55 al pasar sobre uno).
+- **Certificaciones**: grid de 2 columnas con enlace "Credencial ↗".
+- **Habilidades**: acordeón por categoría + lista de herramientas con niveles confirmados (sin porcentajes inventados).
+- **Microinteracciones**: scroll-spy en la navegación, `scroll-behavior: smooth`, entrada fade-up escalonada, `::selection` azul, todo desactivado con `prefers-reduced-motion`.
 
 ## Nota sobre la publicación
 

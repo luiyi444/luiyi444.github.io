@@ -4,67 +4,104 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- SEO básico (se completa dinámicamente desde js/data.js) -->
-  <title>Luiyi Brito · Ingeniería Mecatrónica</title>
-  <meta name="description" content="Portafolio de Luiyi David Brito Palmezano, estudiante de Ingeniería Mecatrónica de la Universidad Nacional de Colombia. Proyectos de modelamiento, simulación, diseño mecánico y fabricación digital." />
+  <title>Luiyi David Brito Palmezano · Ingeniería Mecatrónica</title>
+  <meta name="description" content="Portafolio de Luiyi David Brito Palmezano, estudiante de Ingeniería Mecatrónica de la Universidad Nacional de Colombia – Sede de La Paz. Proyectos de modelamiento, simulación, diseño mecánico y fabricación digital." />
   <meta name="author" content="Luiyi David Brito Palmezano" />
 
-  <!-- Open Graph / redes sociales -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Luiyi Brito · Ingeniería Mecatrónica" />
-  <meta property="og:description" content="Portafolio de Luiyi David Brito Palmezano, estudiante de Ingeniería Mecatrónica de la Universidad Nacional de Colombia." />
-  <meta property="og:image" content="assets/og-image.png" />
+  <meta property="og:url" content="https://luiyi444.github.io/Portafolio/" />
+  <meta property="og:title" content="Luiyi David Brito Palmezano · Ingeniería Mecatrónica" />
+  <meta property="og:description" content="Portafolio de proyectos de modelamiento, simulación, diseño mecánico y fabricación digital. Universidad Nacional de Colombia – Sede de La Paz." />
+  <meta property="og:image" content="https://luiyi444.github.io/Portafolio/assets/og-image.png" />
   <meta property="og:locale" content="es_CO" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <a class="skip-link" href="#inicio">Saltar al contenido</a>
+  <div class="layout">
 
-  <!-- Barra de navegación -->
-  <header class="site-header">
-    <nav class="nav container" aria-label="Navegación principal">
-      <a href="#inicio" class="nav__brand" data-brand>
-        <span class="nav__logo" aria-hidden="true">LB</span>
-        <span class="nav__name">Luiyi Brito</span>
-      </a>
-      <button class="nav__toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-menu">
-        <span class="nav__toggle-line"></span>
-        <span class="nav__toggle-line"></span>
-        <span class="nav__toggle-line"></span>
-        <span class="visually-hidden">Abrir menú</span>
-      </button>
-      <ul class="nav__menu" id="nav-menu" data-nav-menu></ul>
-    </nav>
-  </header>
+    <!-- ===== COLUMNA IZQUIERDA (sticky en escritorio) ===== -->
+    <aside class="sidebar">
+      <div class="sidebar__inner">
 
-  <main>
-    <!-- Las secciones se construyen desde js/data.js + js/main.js -->
-    <section id="inicio" class="hero" data-section="inicio"></section>
-    <section id="sobre-mi" class="section" data-section="sobre-mi"></section>
-    <section id="habilidades" class="section section--alt" data-section="habilidades"></section>
-    <section id="proyectos" class="section" data-section="proyectos"></section>
-    <section id="formacion" class="section section--alt" data-section="formacion"></section>
-    <section id="publicaciones" class="section" data-section="publicaciones"></section>
-    <section id="contacto" class="section section--accent" data-section="contacto"></section>
-  </main>
+        <header class="sidebar__top">
+          <h1 class="sidebar__name" data-fill="name"></h1>
+          <p class="sidebar__role" data-fill="role"></p>
+          <p class="status-pill" data-fill="pill">
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            <span data-fill="pill-text"></span>
+          </p>
+        </header>
 
-  <footer class="site-footer">
-    <div class="container footer__inner" data-footer></div>
-  </footer>
+        <div class="sidebar__bio">
+          <p class="sidebar__quote" data-fill="quote"></p>
+          <div class="sidebar__paragraphs" data-fill="paragraphs"></div>
+        </div>
 
-  <!-- Modal de detalle de proyecto -->
-  <div class="modal" data-modal hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal__backdrop" data-modal-close></div>
-    <div class="modal__panel">
-      <button class="modal__close" data-modal-close aria-label="Cerrar detalle">&times;</button>
-      <div class="modal__content" data-modal-content></div>
-    </div>
+        <nav class="side-nav" aria-label="Secciones del portafolio" data-fill="side-nav"></nav>
+
+        <div class="sidebar__social" data-fill="social"></div>
+
+      </div>
+    </aside>
+
+    <!-- ===== COLUMNA DERECHA (scroll natural) ===== -->
+    <main class="content">
+
+      <!-- Bento de métricas (datos reales) -->
+      <section class="metrics" aria-label="Datos académicos" data-fill="metrics"></section>
+
+      <!-- 01 / Proyectos -->
+      <section id="proyectos" class="section">
+        <header class="section__head">
+          <span class="section__index mono">01</span>
+          <h2 class="section__title">Proyectos</h2>
+          <span class="section__count mono" data-fill="count-proyectos"></span>
+        </header>
+        <div class="projects" id="projects-grid"></div>
+      </section>
+
+      <!-- 02 / Artículos -->
+      <section id="articulos" class="section">
+        <header class="section__head">
+          <span class="section__index mono">02</span>
+          <h2 class="section__title">Artículos publicados</h2>
+          <span class="section__count mono" data-fill="count-articulos"></span>
+        </header>
+        <div class="article-list" id="article-list"></div>
+      </section>
+
+      <!-- 03 / Certificaciones -->
+      <section id="certificaciones" class="section">
+        <header class="section__head">
+          <span class="section__index mono">03</span>
+          <h2 class="section__title">Certificaciones</h2>
+          <span class="section__count mono" data-fill="count-certs"></span>
+        </header>
+        <div class="cert-grid" id="cert-grid"></div>
+      </section>
+
+      <!-- 04 / Habilidades -->
+      <section id="habilidades" class="section">
+        <header class="section__head">
+          <span class="section__index mono">04</span>
+          <h2 class="section__title">Habilidades</h2>
+          <span class="section__count mono" data-fill="count-skills"></span>
+        </header>
+        <div class="accordion" id="skills-accordion"></div>
+        <div class="tools" data-fill="tools"></div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer__inner" data-fill="footer"></div>
+      </footer>
+
+    </main>
   </div>
 
   <script src="js/data.js"></script>

@@ -1,14 +1,12 @@
 /* =========================================================
-   RENDER DEL PORTAFOLIO
-   Construye las secciones a partir de window.SITE_DATA.
-   Sin dependencias externas: funciona en GitHub Pages y en local.
+   PORTAFOLIO LUIYI BRITO — render e interacciones
+   Todo el contenido proviene de js/data.js (SITE_DATA).
    ========================================================= */
 (function () {
   "use strict";
 
   const D = window.SITE_DATA;
 
-  /* ---------- utilidades ---------- */
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
 
@@ -21,16 +19,12 @@
 
   function safeUrl(url) {
     const s = String(url || "").trim();
-    // Solo http(s), mailto y anclas internas: nada de javascript: ni data:
     return /^(https?:|mailto:|#)/i.test(s) ? s : "";
   }
 
   function setLink(node, url) {
     const clean = safeUrl(url);
-    if (!clean) {
-      node.remove();
-      return null;
-    }
+    if (!clean) { node.remove(); return null; }
     node.setAttribute("href", clean);
     if (/^https?:/i.test(clean)) {
       node.setAttribute("target", "_blank");
@@ -39,562 +33,316 @@
     return node;
   }
 
-  /* Iconos SVG inline (sin dependencias) */
   const icons = {
-    github:
-      '<svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>',
-    linkedin:
-      '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0Z"/></svg>',
-    mail: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
-    external:
-      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>',
-    arrow: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
-    award:
-      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg>',
-    pin: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
-    camera:
-      '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3.5"/></svg>',
-    print3d:
-      '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16"/><path d="M6 3v4l6 5 6-5V3"/><path d="M3 15h5v6H3z"/><path d="m12 12 4 4-4 4-4-4z"/></svg>',
+    mail: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
+    linkedin: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0Z"/></svg>',
+    github: '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>',
+    external: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>',
+    chevron: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
   };
 
   function icon(name) {
-    const span = el("span", "icon");
+    const span = el("span");
+    span.style.display = "inline-flex";
     span.innerHTML = icons[name] || "";
-    span.setAttribute("aria-hidden", "true");
     return span;
   }
 
-  /* =========================================================
-     NAVEGACIÓN
-     ========================================================= */
-  const NAV = [
-    { id: "inicio", label: "Inicio" },
-    { id: "sobre-mi", label: "Sobre mí" },
-    { id: "habilidades", label: "Habilidades" },
-    { id: "proyectos", label: "Proyectos" },
-    { id: "formacion", label: "Formación" },
-    { id: "publicaciones", label: "Publicaciones" },
-    { id: "contacto", label: "Contacto" },
-  ];
+  const pad2 = (n) => String(n).padStart(2, "0");
 
-  function buildNav() {
-    const menu = $("[data-nav-menu]");
-    NAV.forEach((item) => {
-      const li = el("li", "nav__item");
-      const a = el("a", "nav__link", item.label);
+  /* =========================================================
+     COLUMNA IZQUIERDA
+     ========================================================= */
+  const SEMESTER = "Sexto semestre";
+
+  function renderSidebar() {
+    $("[data-fill='name']").textContent = D.identity.name;
+    $("[data-fill='role']").textContent =
+      D.identity.title + " · Universidad Nacional de Colombia – Sede de La Paz";
+    $("[data-fill='pill-text']").textContent =
+      SEMESTER + " · Top 15 promedios (6 semestres)";
+
+    $("[data-fill='quote']").textContent = "“" + D.hero.quote + "”";
+
+    const paras = $("[data-fill='paragraphs']");
+    D.hero.paragraphs.forEach((p) => paras.appendChild(el("p", null, p)));
+
+    // Navegación 01–04
+    const nav = $("[data-fill='side-nav']");
+    [
+      { id: "proyectos", label: "Proyectos" },
+      { id: "articulos", label: "Artículos" },
+      { id: "certificaciones", label: "Certificaciones" },
+      { id: "habilidades", label: "Habilidades" },
+    ].forEach((item, i) => {
+      const a = el("a", "side-nav__link");
       a.href = "#" + item.id;
-      a.dataset.sectionLink = item.id;
-      li.appendChild(a);
-      menu.appendChild(li);
+      a.dataset.spy = item.id;
+      a.appendChild(el("span", "side-nav__index mono", pad2(i + 1)));
+      a.appendChild(el("span", "side-nav__line"));
+      a.appendChild(el("span", null, item.label));
+      nav.appendChild(a);
     });
 
-    $("[data-brand] .nav__name").textContent = "Luiyi Brito";
+    // Redes sociales (iconos)
+    const social = $("[data-fill='social']");
+    const mail = el("a", "social-link");
+    mail.setAttribute("aria-label", "Correo: " + D.links.email);
+    mail.innerHTML = icons.mail;
+    setLink(mail, "mailto:" + D.links.email);
+    social.appendChild(mail);
 
-    const toggle = $("[data-nav-toggle]");
-    const menuEl = $("[data-nav-menu]");
-    toggle.addEventListener("click", () => {
-      const open = document.body.classList.toggle("nav-open");
-      toggle.setAttribute("aria-expanded", String(open));
-    });
-    menuEl.addEventListener("click", (e) => {
-      if (e.target.closest("a")) {
-        document.body.classList.remove("nav-open");
-        toggle.setAttribute("aria-expanded", "false");
-      }
-    });
-
-    // Resaltar sección activa
-    const links = $$("[data-section-link]");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          links.forEach((l) =>
-            l.classList.toggle("is-active", l.dataset.sectionLink === entry.target.id)
-          );
-        });
-      },
-      { rootMargin: "-40% 0px -55% 0px" }
-    );
-    NAV.forEach((item) => {
-      const sec = document.getElementById(item.id);
-      if (sec) observer.observe(sec);
-    });
-  }
-
-  /* =========================================================
-     SECCIÓN ENCABEZADO COMÚN
-     ========================================================= */
-  function sectionHead(container, kicker, title, lead) {
-    const head = el("div", "section__head");
-    if (kicker) head.appendChild(el("p", "section__kicker", kicker));
-    head.appendChild(el("h2", "section__title", title));
-    if (lead) head.appendChild(el("p", "section__lead", lead));
-    container.appendChild(head);
-  }
-
-  /* =========================================================
-     HERO
-     ========================================================= */
-  function renderHero() {
-    const sec = $('[data-section="inicio"]');
-    const grid = el("div", "hero__grid container");
-
-    const info = el("div", "hero__info");
-    info.appendChild(el("p", "hero__badge", D.identity.title + " · " + D.identity.location));
-
-    const h1 = el("h1", "hero__title", D.hero.greeting);
-    info.appendChild(h1);
-
-    D.hero.paragraphs.forEach((p) => info.appendChild(el("p", "hero__text", p)));
-
-    const quote = el("blockquote", "hero__quote");
-    quote.appendChild(el("p", null, "“" + D.hero.quote + "”"));
-    info.appendChild(quote);
-
-    const ctas = el("div", "hero__ctas");
-    const btnProjects = el("a", "btn btn--primary", D.hero.ctaProjects + " ");
-    btnProjects.href = "#proyectos";
-    btnProjects.appendChild(icon("arrow"));
-    const btnContact = el("a", "btn btn--ghost", D.hero.ctaContact);
-    btnContact.href = "#contacto";
-    ctas.append(btnProjects, btnContact);
-    info.appendChild(ctas);
-
-    const social = el("div", "hero__social");
-    const li = el("a", "hero__social-link");
+    const li = el("a", "social-link");
     li.setAttribute("aria-label", "LinkedIn");
     li.innerHTML = icons.linkedin;
     setLink(li, D.links.linkedin);
     social.appendChild(li);
 
-    if (D.links.githubUrl && safeUrl(D.links.githubUrl)) {
-      const gh = el("a", "hero__social-link");
-      gh.setAttribute("aria-label", "GitHub");
-      gh.innerHTML = icons.github;
-      setLink(gh, D.links.githubUrl);
-      social.appendChild(gh);
-    }
-    info.appendChild(social);
-
-    // Retrato: espacio reservado hasta tener la fotografía real
-    const figure = el("figure", "hero__figure");
-    const avatar = el("div", "hero__avatar");
-    avatar.appendChild(el("span", "hero__initials", D.identity.initials));
-    const caption = el("figcaption", "hero__figcaption", "Espacio para fotografía personal");
-    figure.append(avatar, caption);
-
-    grid.append(figure, info);
-    sec.appendChild(grid);
-
-    // Fondo decorativo accesible
-    const deco = el("div", "hero__grid-bg");
-    deco.setAttribute("aria-hidden", "true");
-    sec.prepend(deco);
+    const gh = el("a", "social-link");
+    gh.setAttribute("aria-label", "GitHub");
+    gh.innerHTML = icons.github;
+    setLink(gh, D.links.githubUrl);
+    social.appendChild(gh);
   }
 
   /* =========================================================
-     SOBRE MÍ
+     BENTO DE MÉTRICAS (solo datos reales)
      ========================================================= */
-  function renderAbout() {
-    const sec = $('[data-section="sobre-mi"]');
-    sectionHead(sec, "Sobre mí", "Curiosidad, ingeniería y ganas de construir");
-
-    const a = D.about;
-    const grid = el("div", "about__grid");
-
-    const cardAcademic = el("article", "card about__card");
-    cardAcademic.appendChild(el("h3", "card__title", a.academic.heading));
-    a.academic.body.forEach((p) => cardAcademic.appendChild(el("p", "card__text", p)));
-    const recog = el("p", "recognition");
-    recog.appendChild(icon("award"));
-    recog.appendChild(el("span", null, a.academic.recognition));
-    cardAcademic.appendChild(recog);
-
-    const cardTeach = el("article", "card about__card");
-    cardTeach.appendChild(el("h3", "card__title", a.teaching.heading));
-    a.teaching.body.forEach((p) => cardTeach.appendChild(el("p", "card__text", p)));
-
-    grid.append(cardAcademic, cardTeach);
-    sec.appendChild(grid);
-
-    const interests = el("div", "chips");
-    a.interests.items.forEach((item) => interests.appendChild(el("span", "chip", item)));
-    const interestBlock = el("div", "about__interests");
-    interestBlock.appendChild(el("h3", "about__interests-title", a.interests.heading));
-    interestBlock.appendChild(interests);
-    sec.appendChild(interestBlock);
+  function renderMetrics() {
+    const metrics = [
+      { number: "6°", label: "Semestre actual · Ingeniería Mecatrónica" },
+      { number: "6", label: "Semestres entre los 15 mejores promedios" },
+      { number: pad2(D.projects.length), label: "Proyectos en portafolio" },
+      { number: pad2(D.publications.length), label: "Artículo publicado" },
+    ];
+    const wrap = $("[data-fill='metrics']");
+    metrics.forEach((m, i) => {
+      const card = el("article", "metric fade-up");
+      card.style.setProperty("--delay", i * 70 + "ms");
+      card.appendChild(el("p", "metric__number", m.number));
+      card.appendChild(el("p", "metric__label", m.label));
+      wrap.appendChild(card);
+    });
   }
 
   /* =========================================================
-     HABILIDADES
-     ========================================================= */
-  function renderSkills() {
-    const sec = $('[data-section="habilidades"]');
-    sectionHead(
-      sec,
-      "Habilidades",
-      "Caja de herramientas",
-      "Organizadas por áreas de trabajo. Prefiero mostrar en qué he trabajado antes que asignar porcentajes de dominio."
-    );
-
-    const grid = el("div", "skills__grid");
-    D.skills.forEach((cat) => {
-      const card = el("article", "card skill-card" + (cat.featured ? " skill-card--featured" : ""));
-      const title = el("h3", "card__title", cat.name);
-      card.appendChild(title);
-      if (cat.intro) card.appendChild(el("p", "card__text", cat.intro));
-      const list = el("ul", "skill-list");
-      cat.items.forEach((item) => {
-        const li = el("li", "skill-list__item");
-        li.appendChild(el("span", "skill-list__marker", "▸"));
-        li.appendChild(el("span", null, item));
-        list.appendChild(li);
-      });
-      card.appendChild(list);
-
-      if (cat.featured) {
-        const badge = el("span", "skill-card__badge");
-        badge.innerHTML = icons.print3d;
-        badge.setAttribute("aria-hidden", "true");
-        card.prepend(badge);
-      }
-      grid.appendChild(card);
-    });
-    sec.appendChild(grid);
-
-    // Tabla de herramientas con nivel confirmado
-    const toolsWrap = el("div", "tools");
-    toolsWrap.appendChild(el("h3", "tools__title", "Herramientas y software"));
-    const table = el("table", "tools__table");
-    table.innerHTML =
-      "<thead><tr><th scope=\"col\">Herramienta</th><th scope=\"col\">Nivel o experiencia</th></tr></thead>";
-    const tbody = el("tbody");
-    D.tools.forEach((t) => {
-      const tr = el("tr");
-      tr.appendChild(el("td", null, t.tool));
-      tr.appendChild(el("td", null, t.level));
-      tbody.appendChild(tr);
-    });
-    table.appendChild(tbody);
-    toolsWrap.appendChild(table);
-    sec.appendChild(toolsWrap);
-  }
-
-  /* =========================================================
-     PROYECTOS
+     01 / PROYECTOS
      ========================================================= */
   function renderProjects() {
-    const sec = $('[data-section="proyectos"]');
-    sectionHead(
-      sec,
-      "Proyectos",
-      "Lo que estoy construyendo",
-      "Una mezcla de modelamiento, simulación, diseño y fabricación. Varios están en desarrollo: así se ve un cuaderno de exploración, no un escaparate terminado."
-    );
+    $("[data-fill='count-proyectos']").textContent = "/ " + pad2(D.projects.length);
+    const grid = $("#projects-grid");
 
-    const grid = el("div", "projects__grid");
     D.projects.forEach((p, i) => {
-      const card = el("article", "card project-card");
-      card.style.setProperty("--delay", i * 60 + "ms");
+      const card = el("article", "project-card fade-up");
+      card.style.setProperty("--delay", 120 + i * 70 + "ms");
 
-      // Espacio para material visual real (fotos, renders, videos)
-      const media = el("div", "project-card__media");
+      const titleRow = el("div", "project-card__title-row");
+      const title = el("h3", "project-card__title");
+      const arrow = el("span", "project-card__arrow", "↗");
+      if (p.link) {
+        const a = el("a", null, p.name);
+        setLink(a, p.link);
+        title.appendChild(a);
+        arrow.setAttribute("aria-hidden", "true");
+        titleRow.append(title, arrow);
+      } else {
+        title.appendChild(document.createTextNode(p.name));
+        arrow.setAttribute("aria-hidden", "true");
+        titleRow.append(title, arrow);
+      }
+      card.appendChild(titleRow);
+
+      if (p.status) card.appendChild(el("span", "project-card__status", p.status));
+      if (p.area) card.appendChild(el("p", "project-card__desc", p.area));
+      card.appendChild(el("p", "project-card__desc", p.description));
+
+      if (p.aspects && p.aspects.length) {
+        const tags = el("div", "project-card__tags");
+        p.aspects.forEach((a) => tags.appendChild(el("span", "tag", a)));
+        card.appendChild(tags);
+      }
+
       if (p.media && p.media.length) {
+        const media = el("div", "project-card__media");
         p.media.forEach((src) => {
-          const img = el("img", "project-card__img");
-          img.src = safeUrl(src) || "#";
+          const img = el("img");
+          const clean = safeUrl(src);
+          if (!clean) return;
+          img.src = clean;
           img.alt = "Material visual del proyecto: " + p.name;
           img.loading = "lazy";
           media.appendChild(img);
         });
-      } else {
-        const ph = el("div", "project-card__placeholder");
-        ph.appendChild(icon("camera"));
-        ph.appendChild(el("span", null, "Espacio para foto, render o diagrama"));
-        media.appendChild(ph);
+        if (media.firstChild) card.appendChild(media);
       }
-      card.appendChild(media);
 
-      const body = el("div", "project-card__body");
-      const meta = el("div", "project-card__meta");
-      meta.appendChild(el("span", "tag tag--status", p.status));
-      meta.appendChild(el("span", "tag", p.area));
-      body.appendChild(meta);
-
-      body.appendChild(el("h3", "project-card__title", p.name));
-      body.appendChild(el("p", "card__text", p.description));
-
-      const actions = el("div", "project-card__actions");
-      const more = el("button", "btn btn--small btn--ghost", "Ver detalles ");
-      more.type = "button";
-      more.appendChild(icon("arrow"));
-      more.addEventListener("click", () => openProjectModal(p));
-      actions.appendChild(more);
-      body.appendChild(actions);
-
-      card.appendChild(body);
       grid.appendChild(card);
     });
-    sec.appendChild(grid);
   }
 
-  /* ---------- Modal de proyecto ---------- */
-  function openProjectModal(p) {
-    const modal = $("[data-modal]");
-    const content = $("[data-modal-content]");
-    content.innerHTML = "";
+  /* =========================================================
+     02 / ARTÍCULOS
+     ========================================================= */
+  function renderArticles() {
+    $("[data-fill='count-articulos']").textContent = "/ " + pad2(D.publications.length);
+    const list = $("#article-list");
 
-    const meta = el("div", "project-card__meta");
-    meta.appendChild(el("span", "tag tag--status", p.status));
-    meta.appendChild(el("span", "tag", p.area));
-    content.appendChild(meta);
+    D.publications.forEach((pub, i) => {
+      const yearMatch = String(pub.venue || "").match(/\((\d{4})\)/);
+      const year = yearMatch ? yearMatch[1] : "";
 
-    const title = el("h3", "modal__title", p.name);
-    title.id = "modal-title";
-    content.appendChild(title);
+      const row = el("a", "article-row fade-up");
+      row.style.setProperty("--delay", 200 + i * 80 + "ms");
+      const target = pub.url || pub.doi;
+      if (!setLink(row, target)) return;
 
-    content.appendChild(el("p", "card__text", p.description));
+      row.appendChild(el("span", "article-row__year mono", year));
 
-    if (p.aspects && p.aspects.length) {
-      content.appendChild(el("h4", "modal__subtitle", "Aspectos técnicos"));
-      const list = el("ul", "skill-list");
-      p.aspects.forEach((a) => {
-        const li = el("li", "skill-list__item");
-        li.appendChild(el("span", "skill-list__marker", "▸"));
-        li.appendChild(el("span", null, a));
-        list.appendChild(li);
-      });
-      content.appendChild(list);
-    }
+      const body = el("span");
+      body.appendChild(el("span", "article-row__title", pub.title));
+      if (pub.venue) body.appendChild(el("span", "article-row__venue", pub.venue));
+      if (pub.note) body.appendChild(el("span", "article-row__note", pub.note));
+      row.appendChild(body);
 
-    const ph = el("div", "project-card__placeholder project-card__placeholder--wide");
-    ph.appendChild(icon("camera"));
-    ph.appendChild(el("span", null, "Espacio para fotografías, renders, diagramas o videos"));
-    content.appendChild(ph);
+      const arrow = el("span", "article-row__arrow", "↗");
+      arrow.setAttribute("aria-hidden", "true");
+      row.appendChild(arrow);
 
-    if (p.link) {
-      const btn = el("a", "btn btn--primary", "Consultar más detalles ");
-      btn.appendChild(icon("external"));
-      if (setLink(btn, p.link)) content.appendChild(btn);
-    }
-
-    modal.hidden = false;
-    document.body.classList.add("modal-open");
-    $(".modal__close", modal).focus();
-  }
-
-  function closeModal() {
-    const modal = $("[data-modal]");
-    modal.hidden = true;
-    document.body.classList.remove("modal-open");
-  }
-
-  function buildModal() {
-    $$("[data-modal-close]").forEach((btn) => btn.addEventListener("click", closeModal));
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !$("[data-modal]").hidden) closeModal();
+      list.appendChild(row);
     });
   }
 
   /* =========================================================
-     FORMACIÓN + DOCENCIA + CERTIFICACIONES
+     03 / CERTIFICACIONES
      ========================================================= */
-  function renderEducation() {
-    const sec = $('[data-section="formacion"]');
-    sectionHead(sec, "Formación", "Trayectoria académica");
+  function renderCerts() {
+    $("[data-fill='count-certs']").textContent = "/ " + pad2(D.certifications.length);
+    const grid = $("#cert-grid");
 
-    const grid = el("div", "education__grid");
-
-    // Universidad
-    const uni = el("article", "card education__card");
-    uni.appendChild(el("h3", "card__title", D.education.institution));
-    uni.appendChild(el("p", "education__degree", D.education.degree + " · " + D.education.semester));
-    uni.appendChild(el("h4", "education__subtitle", "Áreas de formación"));
-    const areas = el("div", "chips");
-    D.education.areas.forEach((a) => areas.appendChild(el("span", "chip chip--small", a)));
-    uni.appendChild(areas);
-    const recog = el("p", "recognition");
-    recog.appendChild(icon("award"));
-    recog.appendChild(el("span", null, D.education.recognition));
-    uni.appendChild(recog);
-    grid.appendChild(uni);
-
-    // Docencia
-    const teach = el("article", "card education__card");
-    teach.appendChild(el("h3", "card__title", D.teaching.role));
-    teach.appendChild(el("p", "education__degree", D.teaching.time));
-    const subj = el("p", "education__subjects");
-    D.teaching.subjects.forEach((s, i) => {
-      if (i > 0) subj.appendChild(document.createTextNode(" · "));
-      subj.appendChild(document.createTextNode(s));
-    });
-    teach.appendChild(subj);
-    D.teaching.body.forEach((p) => teach.appendChild(el("p", "card__text", p)));
-    const strengths = el("div", "chips");
-    D.teaching.strengths.forEach((s) => strengths.appendChild(el("span", "chip chip--small", s)));
-    teach.appendChild(strengths);
-    grid.appendChild(teach);
-
-    sec.appendChild(grid);
-
-    // Certificaciones
-    const certWrap = el("div", "certs");
-    certWrap.appendChild(el("h3", "certs__title", "Certificaciones y formación complementaria"));
-    const certGrid = el("div", "certs__grid");
-    D.certifications.forEach((c) => {
-      const card = el("article", "card cert-card");
-      card.appendChild(el("h4", "cert-card__name", c.name));
+    D.certifications.forEach((c, i) => {
+      const card = el("article", "cert-card fade-up");
+      card.style.setProperty("--delay", 260 + i * 70 + "ms");
+      card.appendChild(el("h3", "cert-card__name", c.name));
       card.appendChild(el("p", "cert-card__issuer", c.issuer));
-      const btn = el("a", "btn btn--small btn--ghost", "Ver certificado ");
-      btn.appendChild(icon("external"));
-      if (setLink(btn, c.link)) card.appendChild(btn);
-      certGrid.appendChild(card);
-    });
-    certWrap.appendChild(certGrid);
-    sec.appendChild(certWrap);
-  }
-
-  /* =========================================================
-     PUBLICACIONES
-     ========================================================= */
-  function renderPublications() {
-    const sec = $('[data-section="publicaciones"]');
-    sectionHead(sec, "Publicaciones", "Contribución académica");
-
-    D.publications.forEach((pub) => {
-      const card = el("article", "card pub-card");
-      card.appendChild(el("h3", "pub-card__title", pub.title));
-      card.appendChild(el("p", "pub-card__venue", pub.venue));
-      if (pub.note) card.appendChild(el("p", "card__text", pub.note));
-      const btn = el("a", "btn btn--primary", "Consultar publicación ");
-      btn.appendChild(icon("external"));
-      if (setLink(btn, pub.url)) card.appendChild(btn);
-      sec.appendChild(card);
+      const link = el("a", "cert-card__link", "Credencial ↗");
+      setLink(link, c.link);
+      card.appendChild(link);
+      grid.appendChild(card);
     });
   }
 
   /* =========================================================
-     CONTACTO
+     04 / HABILIDADES (acordeón) + herramientas
      ========================================================= */
-  function renderContact() {
-    const sec = $('[data-section="contacto"]');
-    sectionHead(sec, D.contact.heading, "Conversemos");
+  function renderSkills() {
+    $("[data-fill='count-skills']").textContent = "/ " + pad2(D.skills.length);
+    const acc = $("#skills-accordion");
 
-    const card = el("div", "card contact__card");
-    card.appendChild(el("p", "contact__lead", D.contact.lead));
-    card.appendChild(el("p", "card__text", D.contact.body));
+    D.skills.forEach((cat, i) => {
+      const item = el("div", "acc-item" + (i === 0 ? " is-open" : ""));
 
-    const actions = el("div", "contact__actions");
+      const trigger = el("button", "acc-trigger");
+      trigger.type = "button";
+      trigger.setAttribute("aria-expanded", String(i === 0));
+      trigger.appendChild(el("span", null, cat.name));
+      trigger.appendChild(el("span", "acc-trigger__count", pad2(cat.items.length)));
+      const chev = el("span", "acc-trigger__chevron");
+      chev.innerHTML = icons.chevron;
+      trigger.appendChild(chev);
 
-    const mail = el("a", "btn btn--primary", D.links.email + " ");
-    mail.prepend(icon("mail"));
-    setLink(mail, "mailto:" + D.links.email);
-    actions.appendChild(mail);
+      const panel = el("div", "acc-panel");
+      if (cat.intro) panel.appendChild(el("p", "acc-panel__intro", cat.intro));
+      const ul = el("ul", "acc-panel__items");
+      cat.items.forEach((s) => ul.appendChild(el("li", null, s)));
+      panel.appendChild(ul);
 
-    const li = el("a", "btn btn--ghost", "LinkedIn ");
-    li.prepend(icon("linkedin"));
-    setLink(li, D.links.linkedin);
-    actions.appendChild(li);
+      trigger.addEventListener("click", () => {
+        const open = item.classList.toggle("is-open");
+        trigger.setAttribute("aria-expanded", String(open));
+      });
 
-    if (D.links.githubUrl && safeUrl(D.links.githubUrl)) {
-      const gh = el("a", "btn btn--ghost", "GitHub ");
-      gh.prepend(icon("github"));
-      setLink(gh, D.links.githubUrl);
-      actions.appendChild(gh);
-    } else {
-      const ghPending = el("span", "contact__pending", D.contact.githubPending);
-      ghPending.prepend(icon("github"));
-      actions.appendChild(ghPending);
+      item.append(trigger, panel);
+      acc.appendChild(item);
+    });
+
+    // Herramientas con nivel confirmado
+    const tools = $("[data-fill='tools']");
+    if (D.tools && D.tools.length) {
+      tools.appendChild(el("h3", "tools__title", "Herramientas y software"));
+      D.tools.forEach((t) => {
+        const row = el("div", "tools__row");
+        row.appendChild(el("span", null, t.tool));
+        row.appendChild(el("span", "tools__level", t.level));
+        tools.appendChild(row);
+      });
     }
-
-    card.appendChild(actions);
-    sec.appendChild(card);
   }
 
   /* =========================================================
      FOOTER
      ========================================================= */
   function renderFooter() {
-    const footer = $("[data-footer]");
-    footer.appendChild(
-      el("p", "footer__name", D.identity.name + " — " + D.identity.title)
+    const wrap = $("[data-fill='footer']");
+    const year = new Date().getFullYear();
+
+    const links = el("nav", "footer__links");
+    const mail = el("a", "footer__link");
+    mail.innerHTML = icons.mail + "<span>Correo</span>";
+    setLink(mail, "mailto:" + D.links.email);
+    links.appendChild(mail);
+
+    const li = el("a", "footer__link");
+    li.innerHTML = icons.linkedin + "<span>LinkedIn</span>";
+    setLink(li, D.links.linkedin);
+    links.appendChild(li);
+
+    const gh = el("a", "footer__link");
+    gh.innerHTML = icons.github + "<span>GitHub</span>";
+    setLink(gh, D.links.githubUrl);
+    links.appendChild(gh);
+
+    wrap.appendChild(links);
+    wrap.appendChild(
+      el("p", "footer__note", "© " + year + " · " + D.identity.name + " · Valledupar, Colombia")
     );
-    footer.appendChild(el("p", "footer__line", D.footer.line));
-    const loc = el("p", "footer__loc");
-    loc.appendChild(icon("pin"));
-    loc.appendChild(el("span", null, D.identity.location));
-    footer.appendChild(loc);
   }
 
   /* =========================================================
-     SEO dinámico
+     SCROLL SPY (marca la sección activa en la nav izquierda)
      ========================================================= */
-  function renderSEO() {
-    const s = D.seo;
-    document.title = s.title;
-    const setMeta = (attr, key, value) => {
-      let m = document.head.querySelector(`meta[${attr}="${key}"]`);
-      if (!m) {
-        m = document.createElement("meta");
-        m.setAttribute(attr, key);
-        document.head.appendChild(m);
-      }
-      m.setAttribute("content", value);
-    };
-    setMeta("name", "description", s.description);
-    setMeta("property", "og:title", s.title);
-    setMeta("property", "og:description", s.description);
-    if (s.siteUrl) {
-      setMeta("property", "og:url", s.siteUrl);
-      const img = new URL(s.ogImage, s.siteUrl).href;
-      setMeta("property", "og:image", img);
-    }
-  }
+  function buildScrollSpy() {
+    const links = $$(".side-nav__link");
+    const sections = links
+      .map((l) => document.getElementById(l.dataset.spy))
+      .filter(Boolean);
 
-  /* =========================================================
-     Animaciones de aparición (sutiles, respetan reduced-motion)
-     ========================================================= */
-  function buildReveals() {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const targets = $$(".card, .certs__grid .card, .section__head, .about__interests, .contact__card, .pub-card");
-    if (reduced || !("IntersectionObserver" in window)) {
-      targets.forEach((t) => t.classList.add("is-visible"));
-      return;
-    }
+    if (!("IntersectionObserver" in window) || !sections.length) return;
+
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("is-visible");
-            io.unobserve(e.target);
-          }
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          links.forEach((l) =>
+            l.classList.toggle("is-active", l.dataset.spy === entry.target.id)
+          );
         });
       },
-      { threshold: 0.12 }
+      { rootMargin: "-30% 0px -60% 0px" }
     );
-    targets.forEach((t) => {
-      t.classList.add("reveal");
-      io.observe(t);
-    });
+    sections.forEach((s) => io.observe(s));
   }
 
   /* =========================================================
      INICIO
      ========================================================= */
   document.addEventListener("DOMContentLoaded", () => {
-    renderSEO();
-    buildNav();
-    renderHero();
-    renderAbout();
-    renderSkills();
+    renderSidebar();
+    renderMetrics();
     renderProjects();
-    renderEducation();
-    renderPublications();
-    renderContact();
+    renderArticles();
+    renderCerts();
+    renderSkills();
     renderFooter();
-    buildModal();
-    buildReveals();
+    buildScrollSpy();
   });
 })();
