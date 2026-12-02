@@ -22,6 +22,11 @@
     return /^(https?:|mailto:|#)/i.test(s) ? s : "";
   }
 
+  function safeSrc(src) {
+    const s = String(src || "").trim();
+    return s && !/^javascript:/i.test(s) ? s : "";
+  }
+
   function setLink(node, url) {
     const clean = safeUrl(url);
     if (!clean) { node.remove(); return null; }
@@ -39,6 +44,7 @@
     github: '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>',
     external: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>',
     chevron: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
+    camera: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3.5"/></svg>',
   };
 
   function icon(name) {
@@ -76,23 +82,6 @@
 
     $("[data-fill='quote']").textContent = "“" + D.hero.quote + "”";
 
-    // Navegación 01–04
-    const nav = $("[data-fill='side-nav']");
-    [
-      { id: "proyectos", label: "Proyectos" },
-      { id: "articulos", label: "Artículos" },
-      { id: "certificaciones", label: "Certificaciones" },
-      { id: "habilidades", label: "Habilidades" },
-    ].forEach((item, i) => {
-      const a = el("a", "side-nav__link");
-      a.href = "#" + item.id;
-      a.dataset.spy = item.id;
-      a.appendChild(el("span", "side-nav__index mono", pad2(i + 1)));
-      a.appendChild(el("span", "side-nav__line"));
-      a.appendChild(el("span", null, item.label));
-      nav.appendChild(a);
-    });
-
     // Redes sociales (iconos)
     const social = $("[data-fill='social']");
     const mail = el("a", "social-link");
@@ -112,6 +101,26 @@
     gh.innerHTML = icons.github;
     setLink(gh, D.links.githubUrl);
     social.appendChild(gh);
+  }
+
+  /* =========================================================
+     HEADER SUPERIOR — navegación de secciones
+     ========================================================= */
+  function renderTopNav() {
+    const nav = $("[data-fill='top-nav']");
+    [
+      { id: "proyectos", label: "Proyectos" },
+      { id: "articulos", label: "Artículos" },
+      { id: "certificaciones", label: "Certificaciones" },
+      { id: "habilidades", label: "Habilidades" },
+    ].forEach((item, i) => {
+      const a = el("a", "top-nav__link");
+      a.href = "#" + item.id;
+      a.dataset.spy = item.id;
+      a.appendChild(el("span", "top-nav__index mono", pad2(i + 1)));
+      a.appendChild(el("span", null, item.label));
+      nav.appendChild(a);
+    });
   }
 
   /* =========================================================
@@ -145,6 +154,25 @@
       const card = el("article", "project-card fade-up");
       card.style.setProperty("--delay", 120 + i * 70 + "ms");
 
+      // Espacio de imagen: foto/render real o marcador reservado
+      const media = el("div", "project-card__media");
+      const srcs = (p.media || []).map(safeSrc).filter(Boolean);
+      if (srcs.length) {
+        srcs.forEach((src) => {
+          const img = el("img");
+          img.src = src;
+          img.alt = "Material visual del proyecto: " + p.name;
+          img.loading = "lazy";
+          media.appendChild(img);
+        });
+      } else {
+        const ph = el("div", "project-card__placeholder");
+        ph.appendChild(icon("camera"));
+        ph.appendChild(el("span", null, "Espacio para imagen del proyecto"));
+        media.appendChild(ph);
+      }
+      card.appendChild(media);
+
       const title = el("h3", "project-card__title");
       if (p.link) {
         const a = el("a", null, p.name);
@@ -157,20 +185,6 @@
 
       if (p.status) card.appendChild(el("span", "project-card__status", p.status));
       card.appendChild(el("p", "project-card__desc", p.description));
-
-      if (p.media && p.media.length) {
-        const media = el("div", "project-card__media");
-        p.media.forEach((src) => {
-          const img = el("img");
-          const clean = safeUrl(src);
-          if (!clean) return;
-          img.src = clean;
-          img.alt = "Material visual del proyecto: " + p.name;
-          img.loading = "lazy";
-          media.appendChild(img);
-        });
-        if (media.firstChild) card.appendChild(media);
-      }
 
       grid.appendChild(card);
     });
@@ -307,7 +321,7 @@
      SCROLL SPY (marca la sección activa en la nav izquierda)
      ========================================================= */
   function buildScrollSpy() {
-    const links = $$(".side-nav__link");
+    const links = $$(".top-nav__link");
     const sections = links
       .map((l) => document.getElementById(l.dataset.spy))
       .filter(Boolean);
@@ -332,6 +346,7 @@
      INICIO
      ========================================================= */
   document.addEventListener("DOMContentLoaded", () => {
+    renderTopNav();
     renderSidebar();
     renderMetrics();
     renderProjects();

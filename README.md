@@ -53,14 +53,15 @@ El sitio usa rutas relativas, así que funciona igual en la raíz de un reposito
 
 ## Decisiones de diseño (Swiss Tech / Editorial Asimétrico)
 
-- **Layout split-screen** (≥1024px): columna izquierda sticky con avatar (foto o iniciales), nombre, píldora de estado pulsante, frase personal, navegación 01–04 con línea indicadora y redes; columna derecha con el contenido.
-- **Paleta**: fondo `#FAFAFA` con cuadrícula de puntos sutil, tarjetas blancas, texto `#09090B`, acento azul eléctrico `#0052FF`, tinte `#EEF4FF`.
+- **Header superior sticky** con marca "LB" y navegación `01–04` (Proyectos, Artículos, Certificaciones, Habilidades) con subrayado animado y scroll-spy.
+- **Layout split-screen** (≥1024px): columna izquierda sticky con avatar (foto o iniciales), nombre, píldora de estado pulsante, frase personal y redes; columna derecha con el contenido.
+- **Paleta dark**: fondo `#0A0A0B` con cuadrícula de puntos sutil, tarjetas `#131316`, texto `#FAFAFA`, azul eléctrico `#0052FF` (marca) y `#5B8DFF` (enlaces sobre oscuro).
 - **Tipografía sans-serif**: Space Grotesk (títulos, `-0.03em`), Inter (cuerpo, `1.65`), IBM Plex Mono (índices, tags, fechas).
 - **Bento de métricas** con datos reales: semestre actual, 6 semestres en el top 15 de promedios, conteo de proyectos y artículos (calculado desde `data.js`).
-- **Proyectos**: carrusel con scroll horizontal (`scroll-snap`); cada tarjeta muestra solo título, estado real y descripción; sin flechas ni etiquetas; imágenes únicamente si se agregan a `media`.
+- **Proyectos**: carrusel con scroll horizontal (`scroll-snap`); cada tarjeta abre con un espacio de imagen (foto/render real desde `media`, o marcador con cuadrícula) más título, estado real y descripción.
 - **Artículos**: índice editorial con efecto spotlight (los demás elementos bajan a opacity 0.55 al pasar sobre uno).
 - **Certificaciones**: grid de 2 columnas con enlace "Credencial ↗".
-- **Habilidades**: acordeón por categoría + lista de herramientas con niveles confirmados (sin porcentajes inventados).
+- **Habilidades**: acordeón por categoría, simplificado a las habilidades principales, más herramientas con niveles confirmados (sin porcentajes inventados).
 - **Microinteracciones**: scroll-spy en la navegación, `scroll-behavior: smooth`, entrada fade-up escalonada, `::selection` azul, todo desactivado con `prefers-reduced-motion`.
 
 ## Nota sobre la publicación

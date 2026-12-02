@@ -75,9 +75,9 @@ window.SITE_DATA = {
     },
   },
 
-  /* ---------- Habilidades ----------
-     featured: true => categoría destacada (fabricación digital).
-     tools: tabla con niveles SOLO donde hay nivel confirmado. */
+  /* ---------- Habilidades (solo las principales) ----------
+     Lista curada para una lectura rápida; la lista completa queda
+     en el historial de git por si se quiere recuperar algún ítem. */
   skills: [
     {
       name: "Programación y computación científica",
@@ -86,34 +86,27 @@ window.SITE_DATA = {
         "MATLAB",
         "Simulink",
         "Métodos numéricos",
-        "Modelamiento matemático",
-        "Simulación computacional",
         "Análisis y procesamiento de datos",
         "MediaPipe",
-        "Detección y seguimiento de manos mediante visión por computador",
       ],
     },
     {
       name: "Métodos numéricos",
       items: [
-        "MCL",
-        "MCNL",
+        "MCL y MCNL",
         "Método de Runge-Kutta de cuarto orden (RK4)",
         "Solución numérica de ecuaciones diferenciales ordinarias",
         "Estimación de parámetros",
-        "Modelamiento de sistemas físicos",
-        "Validación de resultados numéricos frente a datos experimentales",
+        "Validación frente a datos experimentales",
       ],
     },
     {
       name: "Electrónica y automatización",
       items: [
-        "Diseño y simulación de circuitos con Proteus",
         "Arduino",
+        "Diseño y simulación de circuitos con Proteus",
         "Electrónica analógica y digital",
         "Fundamentos de instrumentación",
-        "Señales y sistemas",
-        "Automatización de procesos",
         "Sistemas de control",
       ],
     },
@@ -123,14 +116,11 @@ window.SITE_DATA = {
         "Autodesk Inventor",
         "Onshape",
         "Diseño de mecanismos",
-        "Diseño de sistemas de transmisión",
         "Modelado tridimensional",
-        "Dimensionamiento de componentes mecánicos",
       ],
     },
     {
       name: "Fabricación digital",
-      featured: true,
       intro:
         "Conocimientos de diseño, preparación y fabricación: puedo diseñar piezas y prepararlas para su fabricación mediante estas tres tecnologías.",
       items: [

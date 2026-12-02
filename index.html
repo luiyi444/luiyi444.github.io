@@ -15,6 +15,7 @@
   <meta property="og:image" content="https://luiyi444.github.io/Portafolio/assets/og-image.png" />
   <meta property="og:locale" content="es_CO" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0A0A0B" />
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,6 +24,17 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+  <!-- ===== HEADER SUPERIOR: marca + secciones ===== -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <p class="topbar__brand">
+        <span class="topbar__mark" aria-hidden="true">LB</span>
+        Luiyi Brito
+      </p>
+      <nav class="top-nav" aria-label="Secciones del portafolio" data-fill="top-nav"></nav>
+    </div>
+  </header>
+
   <div class="layout">
 
     <!-- ===== COLUMNA IZQUIERDA (sticky en escritorio) ===== -->
@@ -42,8 +54,6 @@
         <div class="sidebar__bio">
           <p class="sidebar__quote" data-fill="quote"></p>
         </div>
-
-        <nav class="side-nav" aria-label="Secciones del portafolio" data-fill="side-nav"></nav>
 
         <div class="sidebar__social" data-fill="social"></div>
 
