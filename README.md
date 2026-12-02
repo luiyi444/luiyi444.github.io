@@ -12,12 +12,13 @@ Portafolio/
 ├── css/styles.css        # Sistema Swiss Tech: tokens en :root
 ├── js/data.js            # TODO el contenido editable (textos, proyectos, links)
 ├── js/main.js            # Render, scroll-spy, acordeón de habilidades
-├── assets/               # favicon, og-image, certificados/ (imágenes de certificados)
-├── certificaciones.md    # Registro de certificaciones (agrega aquí las nuevas)
-└── AGENTS.md             # Especificación del proyecto
+├── assets/                 # favicon, og-image, certificados/ (certificados), images/ (proyectos)
+├── assets/Projects.md      # Registro y estructura de los proyectos
+├── assets/Certificados.md  # Registro y estructura de los certificados
+└── AGENTS.md               # Especificación del proyecto
 ```
 
-**Para actualizar el contenido (proyectos, certificaciones, textos, enlaces) solo edita `js/data.js`.** Cada proyecto acepta una lista `media` con rutas a fotos/renders reales (ej. `"assets/proyectos/camara-vacio.jpg"`) y un `link` opcional con más detalles.
+**Para actualizar el contenido (proyectos, certificaciones, textos, enlaces) solo edita `js/data.js`.** Los registros `assets/Projects.md` y `assets/Certificados.md` documentan la estructura y el listado actual de proyectos y certificados. Cada proyecto acepta una lista `media` con rutas a fotos/renders reales (ej. `"assets/images/camara-vacio.jpg"`) y un `link` opcional con más detalles.
 
 ## Ejecutar localmente
 

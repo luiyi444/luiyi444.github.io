@@ -88,6 +88,7 @@ window.SITE_DATA = {
         "Métodos numéricos",
         "Análisis y procesamiento de datos",
         "MediaPipe",
+        "OpenCV",
       ],
     },
     {
@@ -105,6 +106,7 @@ window.SITE_DATA = {
       items: [
         "Arduino",
         "Diseño y simulación de circuitos con Proteus",
+        "Diseño y manufactura de PCBs",
         "Electrónica analógica y digital",
         "Fundamentos de instrumentación",
         "Sistemas de control",
@@ -161,7 +163,7 @@ window.SITE_DATA = {
         "Análisis de datos experimentales",
         "Validación de simulaciones frente a mediciones",
       ],
-      media: [],
+      media: ["assets/images/img_Proyecto-Modelado-Simulacion-Camara-Vacio.png"],
       link: "",
     },
     {
