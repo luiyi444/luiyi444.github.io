@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO básico (se completa dinámicamente desde js/data.js) -->
+  <title>Luiyi Brito · Ingeniería Mecatrónica</title>
+  <meta name="description" content="Portafolio de Luiyi David Brito Palmezano, estudiante de Ingeniería Mecatrónica de la Universidad Nacional de Colombia. Proyectos de modelamiento, simulación, diseño mecánico y fabricación digital." />
+  <meta name="author" content="Luiyi David Brito Palmezano" />
+
+  <!-- Open Graph / redes sociales -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Luiyi Brito · Ingeniería Mecatrónica" />
+  <meta property="og:description" content="Portafolio de Luiyi David Brito Palmezano, estudiante de Ingeniería Mecatrónica de la Universidad Nacional de Colombia." />
+  <meta property="og:image" content="assets/og-image.png" />
+  <meta property="og:locale" content="es_CO" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#inicio">Saltar al contenido</a>
+
+  <!-- Barra de navegación -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navegación principal">
+      <a href="#inicio" class="nav__brand" data-brand>
+        <span class="nav__logo" aria-hidden="true">LB</span>
+        <span class="nav__name">Luiyi Brito</span>
+      </a>
+      <button class="nav__toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav__toggle-line"></span>
+        <span class="nav__toggle-line"></span>
+        <span class="nav__toggle-line"></span>
+        <span class="visually-hidden">Abrir menú</span>
+      </button>
+      <ul class="nav__menu" id="nav-menu" data-nav-menu></ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Las secciones se construyen desde js/data.js + js/main.js -->
+    <section id="inicio" class="hero" data-section="inicio"></section>
+    <section id="sobre-mi" class="section" data-section="sobre-mi"></section>
+    <section id="habilidades" class="section section--alt" data-section="habilidades"></section>
+    <section id="proyectos" class="section" data-section="proyectos"></section>
+    <section id="formacion" class="section section--alt" data-section="formacion"></section>
+    <section id="publicaciones" class="section" data-section="publicaciones"></section>
+    <section id="contacto" class="section section--accent" data-section="contacto"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner" data-footer></div>
+  </footer>
+
+  <!-- Modal de detalle de proyecto -->
+  <div class="modal" data-modal hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__panel">
+      <button class="modal__close" data-modal-close aria-label="Cerrar detalle">&times;</button>
+      <div class="modal__content" data-modal-content></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
