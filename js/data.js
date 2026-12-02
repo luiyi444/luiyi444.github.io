@@ -95,7 +95,7 @@ window.SITE_DATA = {
   projects: [
     {
       name: "Modelado y simulación de una cámara de vacío",
-      status: "En desarrollo",
+      status: "In Progress",
       area: "Modelamiento matemático, métodos numéricos y Python",
       description:
         "Modelamiento del comportamiento dinámico de la presión en una cámara de vacío mediante ecuaciones diferenciales ordinarias. El proyecto contempla la implementación de métodos numéricos en Python para simular la evolución de la presión, estimar parámetros físicos y analizar el comportamiento del sistema.",
@@ -112,7 +112,7 @@ window.SITE_DATA = {
     },
     {
       name: "Automatización del flujo de entrada de argón para una cámara de vacío de Sputtering",
-      status: "En desarrollo",
+      status: "In Progress",
       area: "Automatización, instrumentación y control",
       description:
         "Diseño de una propuesta de automatización para controlar el flujo de entrada de argón en una cámara de vacío utilizada en procesos de Sputtering. El proyecto aplica conocimientos de instrumentación, control y sistemas mecatrónicos en procesos de vacío.",
@@ -127,7 +127,7 @@ window.SITE_DATA = {
     },
     {
       name: "Diseño de una bomba peristáltica con tren de engranajes planetarios fabricado mediante impresión 3D",
-      status: "Diseño, simulación y fabricación",
+      status: "Done",
       area: "Diseño mecánico, mecatrónica y fabricación digital",
       description:
         "Diseño mecánico de un sistema de bombeo peristáltico accionado por un tren de engranajes planetarios. Comprende el dimensionamiento de rotor y rodillos y la interacción con la manguera para el desplazamiento del fluido, así como el diseño y la fabricación de los engranajes planetarios mediante impresión 3D.",

@@ -25,8 +25,8 @@ Nombres en minúsculas y sin espacios, agrupados por proyecto:
 | Campo | Obligatorio | Qué contiene | Ejemplo |
 |-------|-------------|--------------|---------|
 | `name` | Sí | Nombre del proyecto | "Modelado y simulación de una cámara de vacío" |
-| `status` | Sí | Estado real del proyecto (no afirmar que está terminado si no lo está) | "En desarrollo", "Diseño y simulación", "Proyecto técnico" |
-| `area` | Sí | Áreas técnicas, en una línea | "Modelamiento matemático, métodos numéricos y Python" |
+| `status` | Sí | Estado del proyecto, solo dos valores: `"Done"` (terminado) o `"In Progress"` (en progreso). Se muestra como banner en la tarjeta | "In Progress" |
+| `area` | Sí | Habilidades/áreas aplicadas, en una línea. Se muestra como banner de habilidades en la tarjeta | "Modelamiento matemático, métodos numéricos y Python" |
 | `description` | Sí | Qué hace, cómo y con qué (2–4 líneas) | "Modelamiento del comportamiento dinámico de la presión…" |
 | `media` | No | Lista de rutas de imágenes a mostrar. `[]` = espacio reservado con ícono de cámara | `["assets/images/camara-vacio-1.png"]` |
 | `link` | No | URL con más detalles (repo, informe, video). `""` = título sin enlace | "https://github.com/luiyi444/mi-repo" |
@@ -60,9 +60,9 @@ Copia este bloque dentro de `projects:` en `js/data.js`:
 
 | # | Proyecto | Estado | Imágenes | Enlace | En el sitio |
 |---|----------|--------|----------|--------|-------------|
-| 1 | Modelado y simulación de una cámara de vacío | En desarrollo | `assets/images/img_Proyecto-Modelado-Simulacion-Camara-Vacio.png` | — | Sí |
-| 2 | Automatización del flujo de entrada de argón para una cámara de vacío de Sputtering | En desarrollo | — | — | Sí |
-| 3 | Diseño de una bomba peristáltica con tren de engranajes planetarios fabricado mediante impresión 3D | Diseño, simulación y fabricación | `assets/images/img_Bombaperistaltica-Trenplanetario.png` | — | Sí |
+| 1 | Modelado y simulación de una cámara de vacío | In Progress | `assets/images/img_Proyecto-Modelado-Simulacion-Camara-Vacio.png` | — | Sí |
+| 2 | Automatización del flujo de entrada de argón para una cámara de vacío de Sputtering | In Progress | — | — | Sí |
+| 3 | Diseño de una bomba peristáltica con tren de engranajes planetarios fabricado mediante impresión 3D | Done | `assets/images/img_Bombaperistaltica-Trenplanetario.png` | — | Sí |
 
 > Escribe en "Imágenes" la ruta real cuando subas el archivo
 > (ej. `assets/images/camara-vacio-1.png`); deja `—` si aún no la tienes.

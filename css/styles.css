@@ -350,15 +350,37 @@ a { color: var(--accent); text-decoration: none; transition: all var(--ease); }
 
 .project-card:hover .project-card__title a { color: var(--accent); }
 
-.project-card__status {
-  display: inline-block;
-  margin-top: 0.6rem;
+.project-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+}
+
+.project-card__skills {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--text-2);
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 0.15rem 0.6rem;
+}
+
+.project-card__status {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--border);
+  color: var(--text-2);
+}
+
+.project-card__status.is-done {
+  background: var(--tint);
+  color: var(--accent);
+  border-color: rgba(91, 141, 255, 0.4);
 }
 
 .project-card__desc {

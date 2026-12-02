@@ -166,7 +166,16 @@
       }
       card.appendChild(title);
 
-      if (p.status) card.appendChild(el("span", "project-card__status", p.status));
+      // Banners: habilidades aplicadas + estado del proyecto
+      const meta = el("div", "project-card__meta");
+      if (p.area) meta.appendChild(el("span", "project-card__skills", p.area));
+      if (p.status) {
+        const st = el("span", "project-card__status", p.status);
+        st.classList.add(p.status === "Done" ? "is-done" : "is-progress");
+        meta.appendChild(st);
+      }
+      if (meta.children.length) card.appendChild(meta);
+
       card.appendChild(el("p", "project-card__desc", p.description));
 
       grid.appendChild(card);
