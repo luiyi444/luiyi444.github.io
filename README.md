@@ -8,12 +8,13 @@ Estático, sin dependencias ni backend, listo para **GitHub Pages**.
 
 ```
 Portafolio/
-├── index.html          # Layout split-screen (columna izquierda + contenido)
-├── css/styles.css      # Sistema Swiss Tech: #FAFAFA · #0052FF · Space Grotesk/Inter/IBM Plex Mono
-├── js/data.js          # TODO el contenido editable (textos, proyectos, links)
-├── js/main.js          # Render, scroll-spy, acordeón de habilidades
-├── assets/             # favicon, imagen para compartir (og-image)
-└── AGENTS.md           # Especificación del proyecto
+├── index.html            # Layout split-screen (columna izquierda + contenido)
+├── css/styles.css        # Sistema Swiss Tech: tokens en :root
+├── js/data.js            # TODO el contenido editable (textos, proyectos, links)
+├── js/main.js            # Render, scroll-spy, acordeón de habilidades
+├── assets/               # favicon, og-image, certificados/ (imágenes de certificados)
+├── certificaciones.md    # Registro de certificaciones (agrega aquí las nuevas)
+└── AGENTS.md             # Especificación del proyecto
 ```
 
 **Para actualizar el contenido (proyectos, certificaciones, textos, enlaces) solo edita `js/data.js`.** Cada proyecto acepta una lista `media` con rutas a fotos/renders reales (ej. `"assets/proyectos/camara-vacio.jpg"`) y un `link` opcional con más detalles.

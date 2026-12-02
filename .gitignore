@@ -1,0 +1,14 @@
+# Documentación interna y planes de trabajo (no publicar)
+docs/
+
+# Utilidades locales de trabajo
+generate_og.py
+
+# Archivos del sistema operativo
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Editor
+*.swp
+*~

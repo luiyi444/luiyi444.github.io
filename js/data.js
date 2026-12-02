@@ -278,6 +278,11 @@ window.SITE_DATA = {
       link: "https://freecodecamp.org/certification/luiyibrito/python-v9",
     },
     {
+      name: "B1 English for Developers",
+      issuer: "freeCodeCamp",
+      link: "https://freecodecamp.org/certification/luiyibrito/b1-english-for-developers",
+    },
+    {
       name: "Onshape Hands-On Test Drive Completion",
       issuer: "Onshape (PTC)",
       link:
@@ -294,6 +299,12 @@ window.SITE_DATA = {
       issuer: "MathWorks",
       link:
         "https://matlabacademy.mathworks.com/progress/share/certificate.html?id=49866936-d578-4a00-800c-90615cf97c20",
+    },
+    {
+      name: "MATLAB Onramp",
+      issuer: "MathWorks",
+      link:
+        "https://matlabacademy.mathworks.com/progress/share/certificate.html?id=e8c12458-79e1-436c-9b59-8dd1c522ebbd",
     },
   ],
 
