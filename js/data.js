@@ -17,6 +17,9 @@ window.SITE_DATA = {
     tagline:
       "Estudiante de sexto semestre de Ingeniería Mecatrónica en la Universidad Nacional de Colombia – Sede de La Paz.",
     icon: "sombrero",
+    /* Ruta a tu fotografía personal, p. ej. "assets/foto-luiyi.jpg".
+       Déjalo vacío ("") para mostrar las iniciales como marcador. */
+    photo: "",
   },
 
   /* ---------- Enlaces (configurable) ----------
@@ -32,10 +35,6 @@ window.SITE_DATA = {
   /* ---------- Hero / Inicio ---------- */
   hero: {
     greeting: "¡Hola! Soy Luiyi.",
-    paragraphs: [
-      "Estudiante de Ingeniería Mecatrónica, interesado en entender cómo funciona el mundo y en transformar ideas en soluciones mediante la ciencia, la programación, el diseño y la fabricación.",
-      "Soy una persona curiosa, disfruto aprender cosas nuevas y explorar los límites de lo que puedo construir.",
-    ],
     quote:
       "Soy Luiyi, un muchacho que ha aprendido a no ponerse límites. Me gusta el Vallenato, reunirme con los mismos 5 amigos y conocer cada vez más sobre el mundo, en especial la física, matemática e informática.",
     ctaProjects: "Explorar proyectos",

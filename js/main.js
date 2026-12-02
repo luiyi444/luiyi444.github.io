@@ -56,6 +56,18 @@
   const SEMESTER = "Sexto semestre";
 
   function renderSidebar() {
+    // Avatar: fotografía personal o iniciales como marcador
+    const avatar = $("[data-fill='avatar']");
+    const photo = String(D.identity.photo || "").trim();
+    if (photo && !/^javascript:/i.test(photo)) {
+      const img = el("img");
+      img.src = photo;
+      img.alt = "Fotografía de " + D.identity.shortName;
+      avatar.appendChild(img);
+    } else {
+      avatar.appendChild(el("span", "avatar__initials", D.identity.initials));
+    }
+
     $("[data-fill='name']").textContent = D.identity.name;
     $("[data-fill='role']").textContent =
       D.identity.title + " · Universidad Nacional de Colombia – Sede de La Paz";
@@ -63,9 +75,6 @@
       SEMESTER + " · Top 15 promedios (6 semestres)";
 
     $("[data-fill='quote']").textContent = "“" + D.hero.quote + "”";
-
-    const paras = $("[data-fill='paragraphs']");
-    D.hero.paragraphs.forEach((p) => paras.appendChild(el("p", null, p)));
 
     // Navegación 01–04
     const nav = $("[data-fill='side-nav']");
@@ -136,31 +145,18 @@
       const card = el("article", "project-card fade-up");
       card.style.setProperty("--delay", 120 + i * 70 + "ms");
 
-      const titleRow = el("div", "project-card__title-row");
       const title = el("h3", "project-card__title");
-      const arrow = el("span", "project-card__arrow", "↗");
       if (p.link) {
         const a = el("a", null, p.name);
         setLink(a, p.link);
         title.appendChild(a);
-        arrow.setAttribute("aria-hidden", "true");
-        titleRow.append(title, arrow);
       } else {
         title.appendChild(document.createTextNode(p.name));
-        arrow.setAttribute("aria-hidden", "true");
-        titleRow.append(title, arrow);
       }
-      card.appendChild(titleRow);
+      card.appendChild(title);
 
       if (p.status) card.appendChild(el("span", "project-card__status", p.status));
-      if (p.area) card.appendChild(el("p", "project-card__desc", p.area));
       card.appendChild(el("p", "project-card__desc", p.description));
-
-      if (p.aspects && p.aspects.length) {
-        const tags = el("div", "project-card__tags");
-        p.aspects.forEach((a) => tags.appendChild(el("span", "tag", a)));
-        card.appendChild(tags);
-      }
 
       if (p.media && p.media.length) {
         const media = el("div", "project-card__media");

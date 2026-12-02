@@ -47,17 +47,17 @@ El sitio usa rutas relativas, así que funciona igual en la raíz de un reposito
 
 ## Pendientes por completar (espacios ya preparados)
 
-- [ ] **Fotografía personal**: no hay espacio de retrato en el diseño actual; se puede añadir a la columna izquierda cuando exista la foto.
+- [ ] **Fotografía personal**: guarda tu foto en `assets/` (idealmente cuadrada, <300 KB) y escribe la ruta en `js/data.js → identity.photo` (ej. `"assets/foto-luiyi.jpg"`). Mientras esté vacío se muestran las iniciales.
 - [ ] **Fotos/renders de proyectos**: agregar rutas en `projects[i].media` de `js/data.js` (solo los proyectos que quieras con imagen).
 - [ ] **Links de proyectos**: opcionalmente, `projects[i].link` con repos o informes (activa la flecha ↗ como enlace).
 
 ## Decisiones de diseño (Swiss Tech / Editorial Asimétrico)
 
-- **Layout split-screen** (≥1024px): columna izquierda sticky con nombre, píldora de estado pulsante, texto personal, navegación 01–04 con línea indicadora y redes; columna derecha con el contenido.
+- **Layout split-screen** (≥1024px): columna izquierda sticky con avatar (foto o iniciales), nombre, píldora de estado pulsante, frase personal, navegación 01–04 con línea indicadora y redes; columna derecha con el contenido.
 - **Paleta**: fondo `#FAFAFA` con cuadrícula de puntos sutil, tarjetas blancas, texto `#09090B`, acento azul eléctrico `#0052FF`, tinte `#EEF4FF`.
 - **Tipografía sans-serif**: Space Grotesk (títulos, `-0.03em`), Inter (cuerpo, `1.65`), IBM Plex Mono (índices, tags, fechas).
 - **Bento de métricas** con datos reales: semestre actual, 6 semestres en el top 15 de promedios, conteo de proyectos y artículos (calculado desde `data.js`).
-- **Proyectos**: tarjetas apiladas con hover que eleva la tarjeta, borde azul y sombra suave; tags de aspectos técnicos en monospace; sin imágenes salvo las que se agreguen a `media`.
+- **Proyectos**: carrusel con scroll horizontal (`scroll-snap`); cada tarjeta muestra solo título, estado real y descripción; sin flechas ni etiquetas; imágenes únicamente si se agregan a `media`.
 - **Artículos**: índice editorial con efecto spotlight (los demás elementos bajan a opacity 0.55 al pasar sobre uno).
 - **Certificaciones**: grid de 2 columnas con enlace "Credencial ↗".
 - **Habilidades**: acordeón por categoría + lista de herramientas con niveles confirmados (sin porcentajes inventados).
